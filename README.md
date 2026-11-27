@@ -1,17 +1,18 @@
-# Origem • Cafés Especiais & Botânica
-### Modelo Demo Oficial • Oppikofer Studio Web
+# Origem Café — Landing Page Sensorial para Cafeteria
 
-Landing page conceitual de estilo *Japandi & Botânico* para cafeterias especiais, com foco em experiência sensorial, cardápio interativo e conversão local.
+Landing page responsiva para cafeteria artesanal com status de funcionamento em tempo real, guia sensorial interativo de bebidas, cardápio em abas e modal de reserva de mesa.
+
+🔗 **Acesse ao vivo:** [demo-cafeteria-origem.vercel.app](https://demo-cafeteria-origem.vercel.app)
+
+## ✨ Funcionalidades Principais
+- **Status Dinâmico de Horário:** Indicador automático informando se a cafeteria está aberta ou fechada no momento do acesso.
+- **Guia Sensorial Interativo:** Seleção de perfil de sabor/bebida com transições suaves.
+- **Cardápio & Reserva:** Categorias organizadas e modal interativo para reserva de mesa integrado ao WhatsApp.
+
+## 🛠️ Tecnologias Utilizadas
+- HTML5, CSS3 & Tailwind CSS
+- JavaScript (ES6+)
+- Design Responsivo Mobile-First
 
 ---
-
-### ✨ Destaques e Funcionalidades:
-- **Indicador Dinâmico de Funcionamento**: Exibe em tempo real se a casa está aberta conforme o horário do visitante.
-- **Guia Sensorial Interativo**: Recomendador dinâmico (*Foco & Energia*, *Conforto & Abraço*, *Leveza & Refrescância*) integrado diretamente ao cardápio.
-- **Cardápio Filtrável Responsivo**: 3 abas (*Cafés Especiais*, *Pães & Brunch*, *Confeitaria Artesanal*) com selos de destaque e quebra fluida no celular.
-- **Modal de Reserva & Dúvidas**: Simulador interativo de reserva de mesa sem links quebrados.
-- **Rota Integrada & Toast Demo**: Link de localização para Vila Madalena (Google Maps) e notificações elegantes para redes ilustrativas.
-
----
-
-Desenvolvido por **[Oppikofer • Studio Web](https://oppikoferstudioweb.vercel.app)**
+Desenvolvido por **Wallace Oppikofer** • [Portfólio](https://oppikoferstudioweb.vercel.app)
