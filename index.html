@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -486,6 +486,11 @@
         <span id="toastDemoTexto">Link ilustrativo deste modelo demo.</span>
     </div>
 
+    <!-- Lenis + GSAP ScrollTrigger -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
     <!-- JAVASCRIPT DO GUIA SENSORIAL, CARDÁPIO, MODAL E STATUS -->
     <script>
         // 1. Indicador dinâmico de funcionamento (Terça a Domingo: 08h às 19h / FDS 09h às 18h)
@@ -635,17 +640,60 @@
             }, 3000);
         }
 
-        // 6. Revelação Japandi suave no scroll (leve e nativa)
-        const observerJapandi = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observerJapandi.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
+        // 6. Coreografia Japandi com Lenis + GSAP ScrollTrigger
+        (function initCafeteriaMotion() {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let lenis = null;
 
-        document.querySelectorAll('.reveal-japandi').forEach(el => observerJapandi.observe(el));
+            if (!prefersReduced && typeof Lenis !== 'undefined') {
+                lenis = new Lenis({
+                    duration: 1.05,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true
+                });
+                function raf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(raf);
+                }
+                requestAnimationFrame(raf);
+                if (typeof ScrollTrigger !== 'undefined') {
+                    lenis.on('scroll', ScrollTrigger.update);
+                }
+
+                document.querySelectorAll('a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href');
+                        if (!href || href === '#') return;
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            lenis.scrollTo(target, { offset: -72 });
+                        }
+                    });
+                });
+            }
+
+            if (!prefersReduced && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                document.querySelectorAll('.reveal-japandi').forEach((el) => {
+                    el.classList.add('is-visible');
+                    gsap.from(el, {
+                        y: 26,
+                        opacity: 0,
+                        duration: 0.75,
+                        ease: 'power2.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 92%',
+                            once: true
+                        }
+                    });
+                });
+            } else {
+                document.querySelectorAll('.reveal-japandi').forEach(el => el.classList.add('is-visible'));
+            }
+        })();
     </script>
 </body>
 </html>
