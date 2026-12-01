@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Origem • Cafés Especiais & Botânica</title>
+    <meta name="description" content="Cafeteria botânica de cafés especiais, brunch artesanal, guia sensorial de bebidas e reservas rápidas pelo WhatsApp.">
+    <meta name="theme-color" content="#1d2721">
+
+    <!-- Open Graph / Compartilhamento -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Origem • Cafés Especiais &amp; Botânica">
+    <meta property="og:description" content="Cafés filtrados especiais, brunch artesanal, recomendador sensorial e reserva de mesa em um clique.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Origem • Cafés Especiais &amp; Botânica">
+    <meta name="twitter:description" content="Cafés filtrados especiais, brunch artesanal, recomendador sensorial e reserva de mesa em um clique.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Favicon Origem -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231d2721'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23faf9f6' font-family='Georgia, serif' font-size='32' font-style='italic'%3EO%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -451,9 +467,15 @@
                 <span class="text-[10px] uppercase tracking-widest text-sage-600 font-bold block">Simulação Concluída</span>
                 <h4 class="font-serif text-2xl font-bold text-sage-900">Solicitação Registrada!</h4>
                 <p id="reservaMsgFinal" class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto"></p>
-                <button type="button" onclick="fecharModalReserva()" class="mt-3 px-6 py-2.5 bg-sand-200 hover:bg-sand-200/80 text-sage-900 font-bold rounded-full text-xs transition cursor-pointer">
-                    Fechar
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+                    <a id="reservaWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-full text-xs inline-flex items-center justify-center gap-2 transition shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Enviar no WhatsApp</span>
+                    </a>
+                    <button type="button" onclick="fecharModalReserva()" class="w-full sm:w-auto px-5 py-2.5 bg-sand-200 hover:bg-sand-200/80 text-sage-900 font-bold rounded-full text-xs transition cursor-pointer">
+                        Fechar
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -586,9 +608,13 @@
             const nome = document.getElementById('resNome').value.trim();
             const periodo = document.getElementById('resPeriodo').value;
             const pessoas = document.getElementById('resPessoas').value;
+            const obs = (document.getElementById('resObs')?.value || '').trim();
             document.getElementById('reservaFormBox').classList.add('hidden');
             document.getElementById('reservaSucessoBox').classList.remove('hidden');
-            document.getElementById('reservaMsgFinal').innerHTML = `Obrigado, <strong>${nome}</strong>! Em uma versão oficial, sua reserva para <strong>${pessoas}</strong> (${periodo}) seria enviada diretamente para o WhatsApp da cafeteria.`;
+            document.getElementById('reservaMsgFinal').innerHTML = `Obrigado, <strong>${nome}</strong>! Sua solicitação para <strong>${pessoas}</strong> (${periodo}) está pronta para envio no WhatsApp da cafeteria.`;
+            const msgZap = `Olá, Origem Cafés! Gostaria de reservar uma mesa:%0A• *Nome:* ${encodeURIComponent(nome)}%0A• *Período:* ${encodeURIComponent(periodo)}%0A• *Pessoas:* ${encodeURIComponent(pessoas)}${obs ? `%0A• *Preferência:* ${encodeURIComponent(obs)}` : ''}`;
+            const zapBtn = document.getElementById('reservaWhatsappLink');
+            if (zapBtn) zapBtn.href = `https://wa.me/5511999990000?text=${msgZap}`;
         }
 
         window.addEventListener('keydown', (e) => {
