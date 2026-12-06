@@ -3,194 +3,537 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Origem • Cafés Especiais & Botânica</title>
-    <meta name="description" content="Cafeteria botânica de cafés especiais, brunch artesanal, guia sensorial de bebidas e reservas rápidas pelo WhatsApp.">
-    <meta name="theme-color" content="#1d2721">
+    <title>Origem • Cafés Especiais &amp; Padaria Artesanal</title>
+    <meta name="description" content="Cafés especiais de origem única, padaria artesanal de fermentação natural, guia sensorial de bebidas e reserva de mesa em um clique.">
+    <meta name="theme-color" content="#1E1510">
 
     <!-- Open Graph / Compartilhamento -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Origem • Cafés Especiais &amp; Botânica">
-    <meta property="og:description" content="Cafés filtrados especiais, brunch artesanal, recomendador sensorial e reserva de mesa em um clique.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Origem • Cafés Especiais &amp; Botânica">
-    <meta name="twitter:description" content="Cafés filtrados especiais, brunch artesanal, recomendador sensorial e reserva de mesa em um clique.">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:title" content="Origem • Cafés Especiais &amp; Padaria Artesanal">
+    <meta property="og:description" content="Mais do que café: um ritual de pausa. Conheça nosso cardápio de estação e reserve sua mesa.">
+    <meta property="og:image" content="Assets/imagens/hero-cafeteria.webp">
 
     <!-- Favicon Origem -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231d2721'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23faf9f6' font-family='Georgia, serif' font-size='32' font-style='italic'%3EO%3C/text%3E%3C/svg%3E">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        sage: {
-                            50: '#f4f6f4',
-                            100: '#e5ebe5',
-                            600: '#4b6354',
-                            800: '#2d3d34',
-                            900: '#1d2721',
-                        },
-                        sand: {
-                            50: '#faf9f6',
-                            100: '#f4f1eb',
-                            200: '#e8e2d5',
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['Georgia', 'Cambria', 'serif'],
-                        sans: ['system-ui', '-apple-system', 'sans-serif'],
-                    }
-                }
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231E1510'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23F6F1EB' font-family='Georgia, serif' font-size='32' font-style='italic'%3EO%3C/text%3E%3C/svg%3E">
+
+    <!-- Preload Hero -->
+    <link rel="preload" as="image" href="Assets/imagens/hero-cafeteria.webp">
+
+    <!-- Google Fonts: Fraunces (Editorial Orgânica) + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons (não bloqueante) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #F6F1EB; color: #231A15; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F6F1EB; }
+        ::-webkit-scrollbar-thumb { background: #D8CCC0; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8C5835; }
+
+        .hero-scrim-desktop {
+            background: linear-gradient(
+                90deg,
+                rgba(246, 241, 235, 0.97) 0%,
+                rgba(246, 241, 235, 0.92) 34%,
+                rgba(246, 241, 235, 0.58) 54%,
+                rgba(246, 241, 235, 0.08) 78%,
+                rgba(246, 241, 235, 0) 100%
+            );
+        }
+        @media (max-width: 767px) {
+            .hero-scrim-desktop {
+                background: linear-gradient(
+                    180deg,
+                    rgba(246, 241, 235, 0.95) 0%,
+                    rgba(246, 241, 235, 0.88) 56%,
+                    rgba(246, 241, 235, 0.25) 100%
+                );
             }
         }
-    </script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        ::-webkit-scrollbar {
-            width: 6px;
+        .card-photo-gradient {
+            background: linear-gradient(
+                180deg,
+                rgba(30, 21, 16, 0) 32%,
+                rgba(30, 21, 16, 0.58) 65%,
+                rgba(30, 21, 16, 0.94) 100%
+            );
         }
-        ::-webkit-scrollbar-track {
-            background: #faf9f6;
+        .hero-mobile-fade {
+            background: linear-gradient(
+                to top,
+                #F6F1EB 0%,
+                rgba(246, 241, 235, 0.72) 32%,
+                rgba(246, 241, 235, 0.15) 68%,
+                rgba(246, 241, 235, 0) 100%
+            );
         }
-        ::-webkit-scrollbar-thumb {
-            background: #e8e2d5;
-            border-radius: 3px;
+        .touch-action { -webkit-tap-highlight-color: transparent; }
+
+        /* Animações suaves de entrada (leve e sem travar renderização) */
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #4b6354;
+        .hero-enter {
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .reveal-japandi {
+        .hero-enter-delay-1 { animation-delay: 0.08s; }
+        .hero-enter-delay-2 { animation-delay: 0.16s; }
+        .hero-enter-delay-3 { animation-delay: 0.24s; }
+
+        .reveal-cafe {
             opacity: 0;
-            transform: translateY(18px);
+            transform: translateY(22px);
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .reveal-japandi.is-visible {
+        .reveal-cafe.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
+        .delay-100 { transition-delay: 80ms; }
+        .delay-200 { transition-delay: 160ms; }
+        .delay-300 { transition-delay: 240ms; }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-enter { animation: none; }
+            .reveal-cafe { opacity: 1; transform: none; transition: none; }
+        }
     </style>
-</head>
-<body class="bg-sand-50 text-stone-800 font-sans antialiased selection:bg-sage-600 selection:text-white">
 
-    <!-- BARRA SUPERIOR MINIMALISTA -->
-    <nav class="fixed top-0 left-0 w-full bg-sand-50/90 backdrop-blur-md z-40 border-b border-sand-200/80">
-        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
-            <!-- LOGO EDITORIAL BOTÂNICA -->
-            <a href="#" class="flex items-center gap-3">
-                <span class="w-9 h-9 rounded-full bg-sage-800 text-sand-50 flex items-center justify-center font-serif text-lg italic">
+    <!-- Tailwind CSS Pré-compilado -->
+    <link rel="stylesheet" href="Assets/css/tailwind.min.css">
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-roast selection:text-cream-soft overflow-x-hidden">
+
+    <!-- 1. NAVBAR EDITORIAL -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-cream-border/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <span class="w-9 h-9 rounded-full bg-espresso text-cream-soft flex items-center justify-center font-serif text-xl italic transition-transform group-hover:scale-105">
                     o
                 </span>
                 <div>
-                    <span class="font-serif tracking-widest text-lg font-bold text-sage-900 block leading-tight">ORIGEM</span>
-                    <span class="text-[9px] uppercase tracking-widest text-stone-500 block font-sans">Café & Botânica</span>
+                    <span class="font-sans tracking-[0.22em] text-sm font-bold text-espresso block leading-none">ORIGEM</span>
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-ink-muted block mt-1">Cafés Especiais</span>
                 </div>
             </a>
 
-            <!-- LINKS CENTRAIS -->
-            <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-stone-600">
-                <a href="#sensorial" class="hover:text-sage-800 transition">O Que Tomar</a>
-                <a href="#cardapio" class="hover:text-sage-800 transition">Balcão</a>
-                <a href="#espaco" class="hover:text-sage-800 transition">O Espaço</a>
-                <a href="#visita" class="hover:text-sage-800 transition">Visitar</a>
+            <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wide text-ink-muted">
+                <a href="#favoritos" class="hover:text-espresso transition">Destaques</a>
+                <a href="#cardapio" class="hover:text-espresso transition">Cardápio</a>
+                <a href="#historia" class="hover:text-espresso transition">Nossa História</a>
+                <a href="#sensorial" class="hover:text-espresso transition">Guia Sensorial</a>
+                <a href="#visita" class="hover:text-espresso transition">Visitar</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="abrirModalReserva()" class="touch-action text-xs font-semibold bg-espresso hover:bg-roast text-cream-soft px-5 py-2.5 rounded-full transition shadow-sm cursor-pointer">
+                    Reservar Mesa
+                </button>
             </div>
-
-            <!-- BOTÃO CONVITE DE VISITA -->
-            <a href="#visita" class="text-xs uppercase tracking-wider font-bold bg-sage-800 hover:bg-sage-900 text-sand-50 px-5 py-2.5 rounded-full transition shadow-sm">
-                Como Chegar
-            </a>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION: CALMA, LUZ E ACOLHIMENTO -->
-    <header class="pt-32 pb-20 px-6 max-w-5xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand-100 border border-sand-200 text-xs text-sage-800 font-medium mb-8">
-            <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
-            Grãos de Origem Única • Fermentação Natural • Espaço Pet Friendly
-        </div>
-
-        <h1 class="font-serif text-4xl sm:text-6xl text-sage-900 font-normal tracking-tight leading-tight max-w-3xl mx-auto mb-6">
-            Um refúgio silencioso para <br class="hidden sm:block">
-            <span class="italic font-light">apreciar o tempo</span> e o café.
-        </h1>
-
-        <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed font-light">
-            Cafés colhidos em pequenas fazendas de altitude, doces artesanais assados na casa e luz natural para você desacelerar ou produzir com calma.
-        </p>
-
-        <!-- Galeria de Imagens em Composição Japandi -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 max-w-4xl mx-auto mb-12">
-            <div class="sm:col-span-7 h-72 sm:h-96 rounded-3xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80" 
-                     alt="Cafeteria moderna com plantas e luz natural" 
-                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
-            </div>
-            <div class="sm:col-span-5 flex flex-col gap-4">
-                <div class="h-36 sm:h-44 rounded-3xl overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" 
-                         alt="Xícara de cerâmica com café especial latte art" 
-                         class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
-                </div>
-                <div class="h-36 sm:h-48 rounded-3xl overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" 
-                         alt="Croissant fresco de fermentação natural" 
-                         class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
-                </div>
-            </div>
-        </div>
-
-        <!-- Indicador de Funcionamento Presencial Dinâmico -->
-        <div class="inline-flex flex-wrap justify-center items-center gap-3 sm:gap-6 text-xs text-stone-500 font-medium">
-            <span id="statusFuncionamento" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-sand-200 text-sage-900 font-semibold shadow-2xs">
-                <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="statusTexto">Terça a Domingo: 08h às 19h</span>
-            </span>
-            <span class="hidden sm:inline">•</span>
-            <span><i class="fa-solid fa-wifi text-sage-600 mr-2"></i>Wi-Fi 300Mb para trabalho</span>
         </div>
     </header>
 
-    <!-- DIFERENCIAL INTERATIVO: GUIA SENSORIAL DO MOMENTO -->
-    <section id="sensorial" class="scroll-mt-20 py-20 px-6 bg-sand-100 border-t border-b border-sand-200">
-        <div class="max-w-3xl mx-auto text-center reveal-japandi">
-            <span class="text-xs uppercase tracking-widest text-sage-600 font-bold mb-2 block">Experiência Interativa</span>
-            <h2 class="font-serif text-3xl sm:text-4xl text-sage-900 mb-3">O que seu corpo pede agora?</h2>
-            <p class="text-stone-600 text-sm mb-8">Toque em uma das opções para recomendarmos a xícara ideal do nosso cardápio:</p>
+    <!-- 2. HERO IMERSIVA (ESTILO EDITORIAL QUENTE) -->
+    <section class="relative overflow-hidden border-b border-cream-border">
+        <!-- Foto de fundo alinhada à direita no desktop e com degradê suave no mobile -->
+        <div class="relative md:min-h-[620px] lg:min-h-[660px] flex flex-col md:flex-row md:items-center">
+            <div class="relative w-full h-[300px] sm:h-[370px] md:h-full md:absolute md:inset-0">
+                <img src="Assets/imagens/hero-cafeteria.webp"
+                     alt="Interior ensolarado da cafeteria Origem com bar de madeira e luz natural"
+                     fetchpriority="high"
+                     decoding="async"
+                     class="w-full h-full object-cover object-right">
+                <div class="md:hidden absolute inset-x-0 bottom-0 h-32 hero-mobile-fade pointer-events-none"></div>
+            </div>
 
-            <!-- Botões de Humor / Momento -->
-            <div class="flex flex-wrap justify-center gap-3 mb-8">
-                <button type="button" onclick="recomendarBebida('foco')" id="btn-foco" class="px-5 py-2.5 rounded-full text-xs font-bold transition bg-sage-800 text-sand-50 shadow-sm cursor-pointer">
-                    ⚡ Foco & Energia
+            <div class="hidden md:block absolute inset-0 hero-scrim-desktop pointer-events-none"></div>
+
+            <!-- Conteúdo à esquerda -->
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 -mt-8 md:mt-0 pb-10 pt-2 sm:py-14 md:py-20 w-full">
+                <div class="max-w-xl">
+                    <div class="hero-enter inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-semibold text-roast mb-3.5">
+                        <span>Cafés Especiais</span>
+                        <span class="text-ink-muted">•</span>
+                        <span>Padaria Artesanal</span>
+                    </div>
+
+                    <h1 class="hero-enter hero-enter-delay-1 font-serif text-4xl sm:text-6xl lg:text-[4.15rem] text-espresso leading-[1.02] tracking-tight mb-4">
+                        Mais do que<br>
+                        apenas <span class="italic font-normal text-roast">café.</span>
+                    </h1>
+
+                    <p class="hero-enter hero-enter-delay-2 text-ink-muted text-sm sm:text-base leading-relaxed max-w-md mb-7">
+                        Grãos de origem única torrados semanalmente, pães de fermentação natural e um refúgio acolhedor para desacelerar.
+                    </p>
+
+                    <div class="hero-enter hero-enter-delay-3 flex flex-wrap items-center gap-3 mb-9">
+                        <a href="#cardapio" class="touch-action inline-flex items-center gap-2.5 bg-espresso hover:bg-roast text-cream-soft text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition shadow-sm">
+                            Explorar Cardápio
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                        <button type="button" onclick="abrirModalReserva()" class="touch-action inline-flex items-center gap-2.5 bg-cream-soft/90 hover:bg-white border border-cream-border text-espresso text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition cursor-pointer">
+                            <i class="fa-regular fa-calendar text-roast"></i>
+                            Reservar Mesa
+                        </button>
+                    </div>
+
+                    <!-- 3 Métricas / Indicadores -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-espresso/10 max-w-md">
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl text-espresso leading-none">+12 mil</div>
+                            <div class="text-[11px] text-ink-muted mt-1.5">Xícaras servidas</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl text-espresso leading-none flex items-center gap-1">
+                                4.9 <i class="fa-solid fa-star text-xs text-roast"></i>
+                            </div>
+                            <div class="text-[11px] text-ink-muted mt-1.5">Avaliação média</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl text-espresso leading-none">Ter–Dom</div>
+                            <div id="statusTextoHero" class="text-[11px] text-roast font-medium mt-1.5">08h às 19h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FAVORITOS DA ESTAÇÃO (4 CARDS COM FOTO CHEIA + FICHA SENSORIAL) -->
+    <section id="favoritos" class="scroll-mt-20 py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-roast block mb-2">Nosso Balcão</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-espresso leading-tight">
+                    Favoritos da <span class="italic text-roast">estação.</span>
+                </h2>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6 max-w-lg">
+                <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                    Preparados na hora com ingredientes frescos e grãos de safra recente — pensados para acompanhar seu momento na mesa.
+                </p>
+                <a href="#cardapio" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-espresso/25 hover:border-espresso text-xs font-semibold text-espresso transition">
+                    Ver Cardápio
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Card 1 -->
+            <article class="reveal-cafe group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm ring-1 ring-espresso/10 hover:ring-roast/50 hover:shadow-xl transition-all duration-500">
+                <img src="Assets/imagens/fav-latte.webp" alt="Latte Clássico com latte art em xícara de cerâmica" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 card-photo-gradient"></div>
+                <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-cream/75 font-semibold block mb-1">Café Quente</span>
+                    <h3 class="font-serif text-lg sm:text-2xl text-cream-soft leading-tight">Latte Clássico</h3>
+                    <p class="text-[10px] sm:text-[11px] text-cream/75 mt-0.5 line-clamp-1">Cremoso · Notas de avelã</p>
+                    <p class="hidden sm:block max-h-0 overflow-hidden opacity-0 group-hover:max-h-10 group-hover:opacity-100 transition-all duration-300 text-[11px] text-amber-100/90 mt-1">Harmoniza com croissant de amêndoas</p>
+                    <span class="text-xs sm:text-sm font-semibold text-cream-soft block mt-1.5 sm:mt-2">R$ 17,00</span>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="reveal-cafe delay-100 group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm ring-1 ring-espresso/10 hover:ring-roast/50 hover:shadow-xl transition-all duration-500">
+                <img src="Assets/imagens/fav-iced.webp" alt="Iced Vanilla Cold Brew com leite de aveia" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 card-photo-gradient"></div>
+                <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-cream/75 font-semibold block mb-1">Cold Brew</span>
+                    <h3 class="font-serif text-lg sm:text-2xl text-cream-soft leading-tight">Iced Vanilla</h3>
+                    <p class="text-[10px] sm:text-[11px] text-cream/75 mt-0.5 line-clamp-1">Baunilha natural · 18h infusão</p>
+                    <p class="hidden sm:block max-h-0 overflow-hidden opacity-0 group-hover:max-h-10 group-hover:opacity-100 transition-all duration-300 text-[11px] text-amber-100/90 mt-1">Harmoniza com bolo de laranja</p>
+                    <span class="text-xs sm:text-sm font-semibold text-cream-soft block mt-1.5 sm:mt-2">R$ 21,00</span>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="reveal-cafe delay-200 group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm ring-1 ring-espresso/10 hover:ring-roast/50 hover:shadow-xl transition-all duration-500">
+                <img src="Assets/imagens/fav-avocado.webp" alt="Avocado Toast em pão de fermentação natural" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 card-photo-gradient"></div>
+                <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-cream/75 font-semibold block mb-1">Brunch</span>
+                    <h3 class="font-serif text-lg sm:text-2xl text-cream-soft leading-tight">Avocado Toast</h3>
+                    <p class="text-[10px] sm:text-[11px] text-cream/75 mt-0.5 line-clamp-1">Sourdough · Brotos e gergelim</p>
+                    <p class="hidden sm:block max-h-0 overflow-hidden opacity-0 group-hover:max-h-10 group-hover:opacity-100 transition-all duration-300 text-[11px] text-amber-100/90 mt-1">Harmoniza com V60 Bourbon Amarelo</p>
+                    <span class="text-xs sm:text-sm font-semibold text-cream-soft block mt-1.5 sm:mt-2">R$ 32,00</span>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="reveal-cafe delay-300 group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm ring-1 ring-espresso/10 hover:ring-roast/50 hover:shadow-xl transition-all duration-500">
+                <img src="Assets/imagens/fav-croissant.webp" alt="Croissant de Amêndoas artesanal" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 card-photo-gradient"></div>
+                <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-cream/75 font-semibold block mb-1">Padaria</span>
+                    <h3 class="font-serif text-lg sm:text-2xl text-cream-soft leading-tight">Croissant Amêndoas</h3>
+                    <p class="text-[10px] sm:text-[11px] text-cream/75 mt-0.5 line-clamp-1">Folhado na manteiga · Fornada dia</p>
+                    <p class="hidden sm:block max-h-0 overflow-hidden opacity-0 group-hover:max-h-10 group-hover:opacity-100 transition-all duration-300 text-[11px] text-amber-100/90 mt-1">Harmoniza com espresso duplo</p>
+                    <span class="text-xs sm:text-sm font-semibold text-cream-soft block mt-1.5 sm:mt-2">R$ 22,00</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. NOSSA HISTÓRIA EM BENTO GRID ASSIMÉTRICO (ESPRESSO + FOTO + MANIFESTO) -->
+    <section id="historia" class="scroll-mt-20 px-5 sm:px-8 pb-16 sm:pb-24 max-w-7xl mx-auto">
+        <div class="reveal-cafe grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-sm border border-cream-border">
+            <!-- Bloco Esquerdo: Espresso Profundo -->
+            <div class="lg:col-span-5 bg-espresso text-cream-soft p-8 sm:p-11 flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-amber-200/80 font-semibold block mb-4">Nossa História • Desde 2021</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl leading-tight mb-5">
+                        Da Serra da Mantiqueira para uma <span class="italic font-normal text-amber-200/90">pausa sem pressa.</span>
+                    </h2>
+                    <div class="space-y-3.5 text-xs sm:text-sm text-cream/80 leading-relaxed mb-7">
+                        <p>
+                            A Origem nasceu em 2021 da vontade de resgatar o ritual do café feito com calma no meio da rotina de São Paulo. Visitamos pessoalmente pequenos sítios acima de 1.100m de altitude na Serra da Mantiqueira e no Sul de Minas para selecionar microlotes de safra única.
+                        </p>
+                        <p>
+                            Aqui na casa, torramos em lotes pequenos toda semana e deixamos nossa massa de sourdough descansar por 48 horas antes de ir ao forno — para que cada xícara e cada fornada sejam um convite para conversar, ler ou trabalhar em paz.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-white/10 text-[11px] text-cream/70">
+                    <span><strong class="text-cream-soft font-semibold">1.100m+</strong> Altitude dos grãos</span>
+                    <span>•</span>
+                    <span><strong class="text-cream-soft font-semibold">48h</strong> Fermentação natural</span>
+                </div>
+            </div>
+
+            <!-- Bloco Central: Foto Editorial -->
+            <div class="lg:col-span-4 min-h-[280px] sm:min-h-[380px] relative overflow-hidden">
+                <img src="Assets/imagens/story-cup.webp" alt="Xícara de café especial sobre livro em mesa de madeira" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+            </div>
+
+            <!-- Bloco Direito: Creme Manifesto -->
+            <div class="lg:col-span-3 bg-[#EBE3D8] p-8 sm:p-10 flex flex-col justify-center items-start lg:items-center lg:text-center">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-espresso/80 font-semibold leading-loose">
+                    Bons Grãos.<br>
+                    Boas Pessoas.<br>
+                    Bom Café.
+                </span>
+                <div class="w-8 h-px bg-roast/50 my-5"></div>
+                <p class="font-serif italic text-xl text-espresso">
+                    Sempre um ritual acolhedor.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FAIXA DE 4 PILARES -->
+    <section class="border-y border-cream-border bg-cream-soft/60 py-10 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream border border-cream-border flex items-center justify-center text-roast shrink-0">
+                    <i class="fa-solid fa-seedling text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-espresso">Origem Sustentável</h3>
+                    <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">Microlotes rastreados direto de produtores parceiros.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream border border-cream-border flex items-center justify-center text-roast shrink-0">
+                    <i class="fa-solid fa-fire-flame-curved text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-espresso">Torra Semanal</h3>
+                    <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">Pequenos lotes torrados toda semana para máximo frescor.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream border border-cream-border flex items-center justify-center text-roast shrink-0">
+                    <i class="fa-solid fa-wifi text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-espresso">Espaço Acolhedor</h3>
+                    <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">Luz natural, tomadas nas mesas, Wi-Fi 300Mb e pet friendly.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream border border-cream-border flex items-center justify-center text-roast shrink-0">
+                    <i class="fa-solid fa-mug-hot text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-espresso">Extração Sob Medida</h3>
+                    <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">V60, AeroPress, Cold Brew e drinks autorais preparados na hora.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CARDÁPIO COMPLETO DO BALCÃO COM ABAS -->
+    <section id="cardapio" class="scroll-mt-20 py-16 sm:py-24 px-5 sm:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-roast block mb-2">Cardápio do Dia</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-espresso">Sabores do nosso <span class="italic text-roast">balcão.</span></h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-2">Servido exclusivamente na casa — escolha seu preparo favorito.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-10 border-b border-cream-border pb-4">
+            <button type="button" onclick="mudarAba('cafes')" id="tab-cafes" class="px-5 py-2 rounded-full text-xs font-semibold bg-espresso text-cream-soft transition cursor-pointer">
+                Cafés Especiais
+            </button>
+            <button type="button" onclick="mudarAba('brunch')" id="tab-brunch" class="px-5 py-2 rounded-full text-xs font-medium text-ink-muted hover:text-espresso bg-cream-soft border border-cream-border transition cursor-pointer">
+                Pães &amp; Brunch
+            </button>
+            <button type="button" onclick="mudarAba('doces')" id="tab-doces" class="px-5 py-2 rounded-full text-xs font-medium text-ink-muted hover:text-espresso bg-cream-soft border border-cream-border transition cursor-pointer">
+                Confeitaria Artesanal
+            </button>
+        </div>
+
+        <!-- Aba Cafés -->
+        <div id="painel-cafes" class="space-y-5">
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-serif text-lg sm:text-xl text-espresso">V60 • Grão Bourbon Amarelo</h3>
+                        <span class="text-[9px] uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-roast/10 text-roast">Mais Pedido</span>
+                    </div>
+                    <p class="text-xs text-ink-muted mt-0.5">Extração manual límpida • Notas de frutas amarelas e mel</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 16,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Espresso Duplo Cremoso</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Blend da casa moído na hora • Notas de cacau e avelã</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 10,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-serif text-lg sm:text-xl text-espresso">Latte Clássico de Cerâmica</h3>
+                        <span class="text-[9px] uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-espresso/10 text-espresso">Opção Aveia</span>
+                    </div>
+                    <p class="text-xs text-ink-muted mt-0.5">Dose dupla de ristretto com microespuma sedosa</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 17,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Iced Vanilla Cold Brew</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Infusão a frio 18h com fava de baunilha natural e leite vegetal</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 21,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Tônica de Café com Alecrim</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Cold brew cítrico, água tônica artesanal e ramo de alecrim fresco</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 22,00</span>
+            </div>
+        </div>
+
+        <!-- Aba Brunch -->
+        <div id="painel-brunch" class="space-y-5 hidden">
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-serif text-lg sm:text-xl text-espresso">Avocado Toast Sourdough</h3>
+                        <span class="text-[9px] uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-roast/10 text-roast">Casa</span>
+                    </div>
+                    <p class="text-xs text-ink-muted mt-0.5">Pão de fermentação natural tostado, avocado, gergelim e flor de sal</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 32,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Ovos Cremosos na Chapa</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Servidos com fatias de pão rústico e manteiga de ervas</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 28,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Tostado Queijo Minas &amp; Tomate</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Queijo artesanal derretido com tomate confit e manjericão</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 26,00</span>
+            </div>
+        </div>
+
+        <!-- Aba Doces -->
+        <div id="painel-doces" class="space-y-5 hidden">
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-serif text-lg sm:text-xl text-espresso">Croissant de Amêndoas</h3>
+                        <span class="text-[9px] uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-roast/10 text-roast">Fornada Manhã</span>
+                    </div>
+                    <p class="text-xs text-ink-muted mt-0.5">Massa folhada na manteiga com creme frangipane e lâminas tostadas</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 22,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Bolo Úmido de Laranja &amp; Cardamomo</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Fatia generosa servida morna com calda leve cítrica</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 19,00</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-dotted border-espresso/20 pb-3.5 gap-4">
+                <div>
+                    <h3 class="font-serif text-lg sm:text-xl text-espresso">Cinnamon Roll Artesanal</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Enrolado com canela do Ceilão e cobertura suave de cream cheese</p>
+                </div>
+                <span class="font-serif font-semibold text-espresso text-base shrink-0">R$ 20,00</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GUIA SENSORIAL INTERATIVO -->
+    <section id="sensorial" class="scroll-mt-20 py-16 px-5 sm:px-8 bg-[#EDE5DA] border-y border-cream-border">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-roast block mb-2">Guia Sensorial</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-espresso mb-2">O que seu momento pede agora?</h2>
+            <p class="text-ink-muted text-xs sm:text-sm mb-7">Escolha como você quer se sentir e indicamos a xícara ideal da casa:</p>
+
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8">
+                <button type="button" onclick="recomendarBebida('foco')" id="btn-foco" class="px-5 py-2.5 rounded-full text-xs font-semibold transition bg-espresso text-cream-soft shadow-sm cursor-pointer">
+                    ⚡ Foco &amp; Energia
                 </button>
-                <button type="button" onclick="recomendarBebida('conforto')" id="btn-conforto" class="px-5 py-2.5 rounded-full text-xs font-medium transition bg-white text-stone-700 hover:bg-sand-200 cursor-pointer">
-                    ☁️ Conforto & Abraço
+                <button type="button" onclick="recomendarBebida('conforto')" id="btn-conforto" class="px-5 py-2.5 rounded-full text-xs font-medium transition bg-cream-soft text-ink hover:bg-white border border-cream-border cursor-pointer">
+                    ☁️ Conforto &amp; Pausa
                 </button>
-                <button type="button" onclick="recomendarBebida('refrescante')" id="btn-refrescante" class="px-5 py-2.5 rounded-full text-xs font-medium transition bg-white text-stone-700 hover:bg-sand-200 cursor-pointer">
-                    🍃 Leveza & Refrescância
+                <button type="button" onclick="recomendarBebida('refrescante')" id="btn-refrescante" class="px-5 py-2.5 rounded-full text-xs font-medium transition bg-cream-soft text-ink hover:bg-white border border-cream-border cursor-pointer">
+                    🍃 Leveza &amp; Frescor
                 </button>
             </div>
 
-            <!-- Caixa de Recomendação Dinâmica -->
-            <div id="resultadoRecomendacao" class="bg-white p-6 sm:p-8 rounded-3xl border border-sand-200 shadow-sm text-left max-w-xl mx-auto transition-all duration-300">
+            <div id="resultadoRecomendacao" class="bg-cream-soft p-6 sm:p-8 rounded-3xl border border-cream-border shadow-sm text-left max-w-xl mx-auto transition-opacity duration-200">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <span id="recTag" class="text-[10px] uppercase font-bold tracking-widest text-sage-600 block mb-1">Filtrado Especial</span>
-                        <h3 id="recTitulo" class="font-serif text-2xl text-sage-900 font-bold mb-2">V60 • Grão Bourbon Amarelo</h3>
-                        <p id="recDesc" class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
-                            Extração límpida que ressalta acidez brilhante e notas de frutas amarelas e mel. Perfeito para clareza mental e foco por horas de trabalho.
+                        <span id="recTag" class="text-[10px] uppercase font-bold tracking-[0.18em] text-roast block mb-1">Filtrado Especial</span>
+                        <h3 id="recTitulo" class="font-serif text-2xl text-espresso mb-2">V60 • Grão Bourbon Amarelo</h3>
+                        <p id="recDesc" class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-4">
+                            Extração límpida que ressalta acidez brilhante e notas de frutas amarelas e mel. Perfeito para clareza mental.
                         </p>
-                        <div class="flex items-center gap-4">
-                            <span id="recPreco" class="text-base font-serif font-bold text-sage-900">R$ 16,00</span>
-                            <a href="#cardapio" onclick="mudarAba('cafes')" class="text-xs font-semibold text-sage-600 hover:text-sage-900 underline underline-offset-4 transition">
-                                Ver no cardápio →
+                        <div class="flex items-center gap-5">
+                            <span id="recPreco" class="font-serif text-lg font-semibold text-espresso">R$ 16,00</span>
+                            <a href="#cardapio" onclick="mudarAba('cafes')" class="text-xs font-semibold text-roast hover:text-espresso underline underline-offset-4 transition">
+                                Ver no cardápio ↑
                             </a>
                         </div>
                     </div>
-                    <div id="recIcone" class="w-14 h-14 rounded-2xl bg-sand-100 text-sage-800 flex items-center justify-center text-2xl shrink-0 transition-transform duration-300">
+                    <div id="recIcone" class="w-14 h-14 rounded-2xl bg-cream border border-cream-border text-espresso flex items-center justify-center text-2xl shrink-0">
                         ☕
                     </div>
                 </div>
@@ -198,392 +541,242 @@
         </div>
     </section>
 
-    <!-- CARDÁPIO DO BALCÃO COM ABAS FILTRÁVEIS -->
-    <section id="cardapio" class="scroll-mt-20 py-24 px-6 max-w-4xl mx-auto reveal-japandi">
-        <div class="text-center mb-12">
-            <span class="text-xs uppercase tracking-widest text-sage-600 font-bold mb-2 block">Nosso Balcão</span>
-            <h2 class="font-serif text-3xl sm:text-4xl text-sage-900">Cardápio do Dia</h2>
-            <p class="text-stone-500 text-xs sm:text-sm mt-2">Ingredientes locais e métodos de extração manuais</p>
-        </div>
+    <!-- 8. VISITE HOJE (TEXTO + MOSAICO DE 3 FOTOS) -->
+    <section id="visita" class="scroll-mt-20 py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-5">
+                <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-roast block mb-2">Experiência Presencial</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-espresso leading-tight mb-4">
+                    Visite a nossa <span class="italic text-roast">casa hoje.</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-6">
+                    Seja para um café da manhã sem pressa, uma reunião tranquila ou uma pausa no fim da tarde, guardamos sua mesa com todo cuidado.
+                </p>
 
-        <!-- Abas Clicáveis (Com quebra elegante no Mobile) -->
-        <div class="flex flex-wrap justify-center gap-2 mb-10 sm:mb-12 border-b border-sand-200 pb-4">
-            <button type="button" onclick="mudarAba('cafes')" id="tab-cafes" class="px-4 sm:px-5 py-2 rounded-full text-xs font-bold text-sage-900 bg-sand-200 transition cursor-pointer">
-                Cafés Especiais
-            </button>
-            <button type="button" onclick="mudarAba('brunch')" id="tab-brunch" class="px-4 sm:px-5 py-2 rounded-full text-xs font-medium text-stone-500 hover:text-sage-900 transition cursor-pointer">
-                Pães & Brunch
-            </button>
-            <button type="button" onclick="mudarAba('doces')" id="tab-doces" class="px-4 sm:px-5 py-2 rounded-full text-xs font-medium text-stone-500 hover:text-sage-900 transition cursor-pointer">
-                Confeitaria Artesanal
-            </button>
-        </div>
-
-        <!-- Conteúdo da Aba 1: Cafés -->
-        <div id="painel-cafes" class="space-y-6 transition-opacity duration-300">
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">V60 • Grão Bourbon Amarelo</h3>
-                        <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">Mais Pedido</span>
+                <div class="space-y-3 text-xs sm:text-sm text-ink mb-8">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot text-roast w-4 text-center"></i>
+                        <span>Rua dos Pinheiros, 482 • Jardins, São Paulo</span>
                     </div>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Extração límpida na hora • Notas de frutas amarelas e mel</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 16</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Espresso Duplo Cremoso</h3>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Blend da casa moído na hora • Notas de cacau e avelã</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 10</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Flat White de Cerâmica</h3>
-                        <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full bg-sand-200 text-stone-700">Opção Aveia</span>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-regular fa-clock text-roast w-4 text-center"></i>
+                        <span>Terça a Domingo • 08h às 19h</span>
                     </div>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Dose dupla de ristretto com microespuma sedosa de leite integral ou vegetal</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 17</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Tônica de Café com Alecrim</h3>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Cold brew maturado 18h, água tônica artesanal e alecrim fresco da horta</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 21</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Cold Brew da Casa (18h de infusão)</h3>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Extraído a frio com fatias de laranja desidratada e gelo cristal</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 18</span>
-            </div>
-        </div>
-
-        <!-- Conteúdo da Aba 2: Pães & Brunch (Oculto inicialmente) -->
-        <div id="painel-brunch" class="space-y-6 hidden transition-opacity duration-300">
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Toast de Queijo da Canastra & Mel Silvestre</h3>
-                        <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">Fermentação Natural</span>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-paw text-roast w-4 text-center"></i>
+                        <span>Área externa arborizada e Pet Friendly</span>
                     </div>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Fatia generosa de sourdough tostado na manteiga de fazenda com tomilho fresco</p>
                 </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 28</span>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="abrirModalReserva()" class="touch-action inline-flex items-center gap-2 bg-espresso hover:bg-roast text-cream-soft text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition shadow-sm cursor-pointer">
+                        <i class="fa-regular fa-calendar"></i>
+                        Reservar Mesa Agora
+                    </button>
+                    <button type="button" onclick="mostrarToastDemo('Rota no Google Maps aberta em uma implementação real para sua cafeteria.')" class="touch-action inline-flex items-center gap-2 bg-cream-soft hover:bg-white border border-cream-border text-espresso text-xs sm:text-sm font-semibold px-5 py-3.5 rounded-full transition cursor-pointer">
+                        <i class="fa-solid fa-diamond-turn-right text-roast"></i>
+                        Como Chegar
+                    </button>
+                </div>
             </div>
 
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Avocado Toast com Ovo Caipira</h3>
-                        <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full bg-sand-200 text-stone-700">Leve</span>
-                    </div>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Pasta de avocado temperada com limão-siciliano, gergelim tostado e ovo mole</p>
+            <!-- Mosaico de 3 fotos verticais -->
+            <div class="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
+                <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-sm">
+                    <img src="Assets/imagens/visit-facade.webp" alt="Fachada arborizada da Origem Cafés" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                 </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 32</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Croissant Francês Tradicional</h3>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Folhado amanteigado crocante por fora e leve por dentro</p>
+                <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-sm sm:translate-y-4">
+                    <img src="Assets/imagens/visit-pour.webp" alt="Barista preparando latte art na hora" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                 </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 18</span>
-            </div>
-        </div>
-
-        <!-- Conteúdo da Aba 3: Doces (Oculto inicialmente) -->
-        <div id="painel-doces" class="space-y-6 hidden transition-opacity duration-300">
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Torta Basca de Baunilha Natural</h3>
-                        <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">Sem Glúten</span>
-                    </div>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Casca caramelizada e centro extremamente cremoso de cream cheese</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 24</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Bolo de Cenoura com Ganache 70% Cacau</h3>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Receita de família com massa leve e generosa cobertura aveludada</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 16</span>
-            </div>
-
-            <div class="flex justify-between items-baseline border-b border-dotted border-stone-300 pb-3 gap-4">
-                <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage-900">Cookie Rústico de Pistache & Sal Maldon</h3>
-                    <p class="text-xs text-stone-500 font-light mt-0.5">Centro macio recheado com pasta pura de pistache</p>
-                </div>
-                <span class="font-serif font-bold text-sage-900 text-sm sm:text-base shrink-0">R$ 15</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- O ESPAÇO: TRABALHO, LEITURA & CONEXÃO -->
-    <section id="espaco" class="scroll-mt-20 py-20 px-6 bg-sand-100 border-t border-sand-200">
-        <div class="max-w-5xl mx-auto reveal-japandi">
-            <div class="text-center max-w-xl mx-auto mb-16">
-                <span class="text-xs uppercase tracking-widest text-sage-600 font-bold mb-2 block">Estrutura Pensada</span>
-                <h2 class="font-serif text-3xl font-bold text-sage-900 mb-4">Trabalhe ou relaxe sem pressa</h2>
-                <p class="text-stone-600 text-xs sm:text-sm">Criamos um ambiente onde você pode passar horas produtivas ou simplesmente se perder em um bom livro.</p>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div class="bg-white p-6 rounded-3xl border border-sand-200">
-                    <span class="text-2xl mb-2 block">⚡</span>
-                    <h4 class="font-serif font-bold text-sage-900 text-sm mb-1">Tomadas Próximas</h4>
-                    <p class="text-[11px] text-stone-500">Em todas as mesas principais</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-sand-200">
-                    <span class="text-2xl mb-2 block">🌿</span>
-                    <h4 class="font-serif font-bold text-sage-900 text-sm mb-1">Varanda Verde</h4>
-                    <p class="text-[11px] text-stone-500">Muitas plantas e ventilação</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-sand-200">
-                    <span class="text-2xl mb-2 block">🐾</span>
-                    <h4 class="font-serif font-bold text-sage-900 text-sm mb-1">Pet Friendly</h4>
-                    <p class="text-[11px] text-stone-500">Seu cãozinho é muito bem-vindo</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-sand-200">
-                    <span class="text-2xl mb-2 block">🎶</span>
-                    <h4 class="font-serif font-bold text-sage-900 text-sm mb-1">Som Suave</h4>
-                    <p class="text-[11px] text-stone-500">Acústico e jazz instrumental</p>
+                <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-sm">
+                    <img src="Assets/imagens/hero-cafeteria.webp" alt="Salão interno iluminado da cafeteria" loading="lazy" decoding="async" class="w-full h-full object-cover object-right hover:scale-105 transition-transform duration-500">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- VISITAÇÃO, ENDEREÇO E ROTAS -->
-    <section id="visita" class="scroll-mt-20 py-24 px-6 max-w-4xl mx-auto text-center reveal-japandi">
-        <span class="text-xs uppercase tracking-widest text-sage-600 font-bold mb-2 block">Esperamos por Você</span>
-        <h2 class="font-serif text-3xl sm:text-4xl text-sage-900 mb-10">Venha Tomar um Café Conosco</h2>
-
-        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-sand-200 shadow-sm text-left flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="space-y-4">
-                <div>
-                    <h3 class="font-serif font-bold text-sage-900 text-lg">Origem Café & Botânica</h3>
-                    <p class="text-sm text-stone-600 mt-1">Alameda das Hortênsias, 142 - Vila Madalena, São Paulo</p>
+    <!-- 9. FOOTER ESPRESSO PROFUNDO -->
+    <footer class="bg-espresso text-cream-soft pt-14 pb-10 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-center">
+                <div class="md:col-span-4">
+                    <span class="font-sans tracking-[0.24em] text-base font-bold block">ORIGEM</span>
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-cream/60 block mt-1">Cafés Especiais &amp; Padaria</span>
                 </div>
-                <div class="text-xs text-stone-500 space-y-1">
-                    <p><strong class="text-stone-700">Horários:</strong> Terça a Sexta das 08h às 19h | Sábados e Domingos das 09h às 18h</p>
-                    <p><strong class="text-stone-700">Reservas de Mesa / Reuniões:</strong> Disponíveis de terça a quinta</p>
+
+                <div class="md:col-span-5">
+                    <p class="text-xs font-semibold mb-1">Clube da Torra &amp; Degustações</p>
+                    <p class="text-[11px] text-cream/65 mb-3">Receba convites para novas safras e manhãs de cupping na casa.</p>
+                    <form onsubmit="enviarClubeDemo(event)" class="flex items-center gap-2">
+                        <input id="clubeEmail" type="email" required placeholder="Seu melhor e-mail" class="w-full bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-cream-soft placeholder:text-cream/45 focus:outline-none focus:border-amber-200/60">
+                        <button type="submit" aria-label="Inscrever" class="w-10 h-10 rounded-full bg-cream-soft text-espresso hover:bg-roast hover:text-cream-soft flex items-center justify-center shrink-0 transition cursor-pointer">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="md:col-span-3 flex md:justify-end gap-3">
+                    <button type="button" onclick="mostrarToastDemo('Perfil @origemcafes no Instagram (link ilustrativo).')" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-cream/80 hover:text-white transition cursor-pointer">
+                        <i class="fa-brands fa-instagram"></i>
+                    </button>
+                    <button type="button" onclick="abrirModalReserva()" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-cream/80 hover:text-white transition cursor-pointer">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="w-full md:w-auto flex flex-col sm:flex-row gap-3 shrink-0">
-                <a href="https://www.google.com/maps/search/?api=1&query=Vila+Madalena+Sao+Paulo+SP" target="_blank" rel="noopener noreferrer"
-                   class="px-6 py-3.5 bg-sage-800 hover:bg-sage-900 text-sand-50 font-bold rounded-full text-xs transition flex items-center justify-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-diamond-turn-right"></i> Abrir Rota no Maps
-                </a>
-                <button type="button" onclick="abrirModalReserva()"
-                   class="px-6 py-3.5 bg-sand-100 hover:bg-sand-200 text-sage-900 font-bold rounded-full text-xs transition flex items-center justify-center gap-2 border border-sand-200 cursor-pointer">
-                    <i class="fa-regular fa-calendar-check text-sm text-sage-600"></i> Reservar Mesa / Dúvidas
-                </button>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-cream/55">
+                <span>© 2026 Origem • Cafés Especiais. Todos os direitos reservados.</span>
+                <span>Ter–Dom • 08h às 19h • Rua dos Pinheiros, 482</span>
             </div>
         </div>
-    </section>
-
-    <!-- RODAPÉ SUTIL -->
-    <footer class="py-12 bg-sand-100 border-t border-sand-200 text-center text-stone-400 text-xs">
-        <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span class="font-serif text-sage-900 font-bold">ORIGEM • Café Especial</span>
-            <div class="flex items-center gap-6 text-sm text-stone-500">
-                <button type="button" onclick="mostrarToastDemo('Perfil @origemcafe ilustrativo deste modelo demo.')" class="hover:text-sage-800 transition cursor-pointer" aria-label="Instagram ilustrativo"><i class="fa-brands fa-instagram"></i></button>
-                <button type="button" onclick="mostrarToastDemo('Playlist acústica ilustrativa deste modelo demo.')" class="hover:text-sage-800 transition cursor-pointer" aria-label="Spotify ilustrativo"><i class="fa-brands fa-spotify"></i></button>
-            </div>
-            <p>© 2026 Origem Café. Cultivado com respeito.</p>
-        </div>
-        <p class="mt-4 text-center text-[10px] tracking-[0.2em] uppercase text-stone-500 font-medium">
-            Projeto Conceitual • Design e Desenvolvimento por 
-            <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="text-sage-900 font-semibold hover:underline">Oppikofer • Studio Web</a>.
-        </p>
     </footer>
 
-    <!-- MODAL INTERATIVO DE RESERVA DE MESA (DEMO SEM LINK QUEBRADO) -->
-    <div id="modalReserva" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sage-900/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="fecharModalSeClicarFora(event)">
-        <div id="modalReservaCard" class="bg-sand-50 rounded-3xl border border-sand-200 shadow-2xl p-6 sm:p-8 max-w-md w-full relative transform scale-95 transition-transform duration-300 text-left">
-            <button type="button" onclick="fecharModalReserva()" aria-label="Fechar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sand-200/70 hover:bg-sand-200 text-stone-600 flex items-center justify-center text-xs transition cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- MODAL RESERVA DE MESA (WHATSAPP) -->
+    <div id="modalReserva" onclick="if(event.target.id==='modalReserva') fecharModalReserva()" class="fixed inset-0 z-50 bg-espresso/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200 flex items-center justify-center p-4">
+        <div id="modalReservaCard" style="background-color:#FFFDF9;" class="border border-cream-border rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative transform scale-95 transition-transform duration-200">
+            <button type="button" onclick="fecharModalReserva()" aria-label="Fechar reserva" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-cream hover:bg-espresso hover:text-cream-soft text-espresso flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-xs"></i>
             </button>
 
             <div id="reservaFormBox">
-                <span class="text-[10px] uppercase tracking-widest text-sage-600 font-bold block mb-1">Reserva & Contato</span>
-                <h3 class="font-serif text-2xl text-sage-900 font-bold mb-1">Reservar Mesa na Casa</h3>
-                <p class="text-xs text-stone-500 mb-5">Preencha abaixo para simular uma solicitação de reserva neste modelo demo.</p>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-roast block mb-1">Atendimento Presencial</span>
+                <h3 class="font-serif text-3xl text-espresso mb-1">Reservar Mesa</h3>
+                <p class="text-xs text-ink-muted mb-5">Preencha os dados para enviar sua reserva direto para o WhatsApp da casa.</p>
 
                 <form onsubmit="enviarReservaDemo(event)" class="space-y-3.5 text-xs">
                     <div>
-                        <label class="block font-semibold text-stone-700 mb-1">Seu Nome:</label>
-                        <input id="resNome" type="text" required placeholder="Ex: Marina Duarte" class="w-full p-3 rounded-xl border border-sand-200 bg-white outline-none focus:border-sage-600 transition">
+                        <label class="block font-semibold text-espresso mb-1">Seu nome</label>
+                        <input id="resNome" type="text" required placeholder="Ex.: Mariana Silva" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-cream-border focus:outline-none focus:border-roast">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Período:</label>
-                            <select id="resPeriodo" class="w-full p-3 rounded-xl border border-sand-200 bg-white outline-none focus:border-sage-600 transition">
-                                <option>Manhã (09h–12h)</option>
-                                <option>Tarde (14h–18h)</option>
+                            <label class="block font-semibold text-espresso mb-1">Período</label>
+                            <select id="resPeriodo" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-cream-border focus:outline-none focus:border-roast">
+                                <option>Manhã (08h–11h30)</option>
+                                <option>Almoço / Brunch (12h–14h30)</option>
+                                <option>Tarde (15h–18h30)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block font-semibold text-stone-700 mb-1">Pessoas:</label>
-                            <select id="resPessoas" class="w-full p-3 rounded-xl border border-sand-200 bg-white outline-none focus:border-sage-600 transition">
-                                <option>1 pessoa (Trabalho)</option>
+                            <label class="block font-semibold text-espresso mb-1">Pessoas</label>
+                            <select id="resPessoas" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-cream-border focus:outline-none focus:border-roast">
+                                <option>1 pessoa (trabalho)</option>
                                 <option>2 pessoas</option>
                                 <option>3 a 4 pessoas</option>
-                                <option>Reunião (5+ pessoas)</option>
+                                <option>Grupo (5+ pessoas)</option>
                             </select>
                         </div>
                     </div>
                     <div>
-                        <label class="block font-semibold text-stone-700 mb-1">Preferência de ambiente:</label>
-                        <input id="resObs" type="text" placeholder="Ex: Mesa com tomada ou varanda pet friendly" class="w-full p-3 rounded-xl border border-sand-200 bg-white outline-none focus:border-sage-600 transition">
+                        <label class="block font-semibold text-espresso mb-1">Preferência de mesa (opcional)</label>
+                        <input id="resObs" type="text" placeholder="Ex.: Área externa, perto de tomada..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-cream-border focus:outline-none focus:border-roast">
                     </div>
-                    <button type="submit" class="w-full py-3.5 bg-sage-800 hover:bg-sage-900 text-sand-50 font-bold rounded-full text-xs uppercase tracking-widest transition shadow-md cursor-pointer mt-2">
-                        Confirmar Solicitação Demo
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-espresso hover:bg-roast text-cream-soft font-semibold transition cursor-pointer mt-2">
+                        Gerar Confirmação no WhatsApp →
                     </button>
                 </form>
             </div>
 
-            <div id="reservaSucessoBox" class="hidden py-6 text-center space-y-3">
-                <div class="w-14 h-14 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center text-xl mx-auto">
-                    <i class="fa-solid fa-check"></i>
+            <div id="reservaSucessoBox" class="hidden text-center py-4">
+                <div class="w-12 h-12 rounded-full bg-roast/15 text-roast flex items-center justify-center mx-auto mb-3 text-lg">
+                    <i class="fa-brands fa-whatsapp"></i>
                 </div>
-                <span class="text-[10px] uppercase tracking-widest text-sage-600 font-bold block">Simulação Concluída</span>
-                <h4 class="font-serif text-2xl font-bold text-sage-900">Solicitação Registrada!</h4>
-                <p id="reservaMsgFinal" class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto"></p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
-                    <a id="reservaWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-full text-xs inline-flex items-center justify-center gap-2 transition shadow-sm">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Enviar no WhatsApp</span>
-                    </a>
-                    <button type="button" onclick="fecharModalReserva()" class="w-full sm:w-auto px-5 py-2.5 bg-sand-200 hover:bg-sand-200/80 text-sage-900 font-bold rounded-full text-xs transition cursor-pointer">
-                        Fechar
-                    </button>
-                </div>
+                <h4 class="font-serif text-2xl text-espresso mb-2">Reserva pronta!</h4>
+                <p id="reservaMsgFinal" class="text-xs text-ink-muted leading-relaxed mb-5"></p>
+                <a id="reservaWhatsappLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-espresso hover:bg-roast text-cream-soft text-xs font-semibold transition">
+                    Abrir no WhatsApp
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- TOAST DISCRETO DE DEMONSTRAÇÃO -->
-    <div id="toastDemo" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-sage-900 text-sand-50 px-5 py-3 rounded-full shadow-xl text-xs font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-2 max-w-[90vw] text-center">
-        <i class="fa-solid fa-leaf text-sage-100"></i>
-        <span id="toastDemoTexto">Link ilustrativo deste modelo demo.</span>
+    <!-- TOAST INFORMATIVO -->
+    <div id="toastDemo" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-espresso text-cream-soft text-xs px-5 py-3 rounded-full shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-300 text-center max-w-sm">
+        <span id="toastDemoTexto"></span>
     </div>
 
-    <!-- Lenis + GSAP ScrollTrigger -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <!-- JAVASCRIPT DO GUIA SENSORIAL, CARDÁPIO, MODAL E STATUS -->
     <script>
-        // 1. Indicador dinâmico de funcionamento (Terça a Domingo: 08h às 19h / FDS 09h às 18h)
-        (function atualizarStatusCasa() {
-            const agora = new Date();
-            const dia = agora.getDay(); // 0 = Dom, 1 = Seg
-            const hora = agora.getHours();
-            const statusDot = document.getElementById('statusDot');
-            const statusTexto = document.getElementById('statusTexto');
-            if (!statusDot || !statusTexto) return;
-
-            let aberto = false;
-            if (dia >= 2 && dia <= 5) { // Terça a Sexta
-                aberto = hora >= 8 && hora < 19;
-            } else if (dia === 6 || dia === 0) { // Sábado e Domingo
-                aberto = hora >= 9 && hora < 18;
-            }
-
-            if (aberto) {
-                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                statusTexto.innerText = 'Aberto agora • Ter a Dom';
-            } else {
-                statusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
-                statusTexto.innerText = 'Terça a Domingo: 08h às 19h';
-            }
-        })();
-
-        // 2. Alternador de Abas do Cardápio
-        function mudarAba(categoria) {
-            const paineis = ['cafes', 'brunch', 'doces'];
-            paineis.forEach(p => {
-                document.getElementById(`painel-${p}`).classList.add('hidden');
-                document.getElementById(`tab-${p}`).className = 'px-4 sm:px-5 py-2 rounded-full text-xs font-medium text-stone-500 hover:text-sage-900 transition cursor-pointer';
+        // 1. Abas do Cardápio
+        function mudarAba(aba) {
+            ['cafes', 'brunch', 'doces'].forEach((id) => {
+                const painel = document.getElementById(`painel-${id}`);
+                const tab = document.getElementById(`tab-${id}`);
+                if (id === aba) {
+                    painel.classList.remove('hidden');
+                    tab.className = 'px-5 py-2 rounded-full text-xs font-semibold bg-espresso text-cream-soft transition cursor-pointer';
+                } else {
+                    painel.classList.add('hidden');
+                    tab.className = 'px-5 py-2 rounded-full text-xs font-medium text-ink-muted hover:text-espresso bg-cream-soft border border-cream-border transition cursor-pointer';
+                }
             });
-
-            document.getElementById(`painel-${categoria}`).classList.remove('hidden');
-            document.getElementById(`tab-${categoria}`).className = 'px-4 sm:px-5 py-2 rounded-full text-xs font-bold text-sage-900 bg-sand-200 transition cursor-pointer';
         }
 
-        // 3. Recomendador Sensorial com Ícone Dinâmico e Transição Suave
+        // 2. Guia Sensorial Interativo
         const recomendacoes = {
             foco: {
                 tag: 'Filtrado Especial',
                 titulo: 'V60 • Grão Bourbon Amarelo',
-                desc: 'Extração límpida que ressalta acidez brilhante e notas de frutas amarelas e mel. Perfeito para clareza mental e foco por horas de trabalho.',
+                desc: 'Extração límpida que ressalta acidez brilhante e notas de frutas amarelas e mel. Perfeito para clareza mental.',
                 preco: 'R$ 16,00',
                 icone: '☕'
             },
             conforto: {
-                tag: 'Cremoso & Aconchegante',
-                titulo: 'Flat White com Canela & Aveia',
-                desc: 'Dose dupla de espresso com leite vegetal sedoso vaporizado no ponto perfeito, polvilhado com raspas de fava de baunilha.',
-                preco: 'R$ 19,00',
-                icone: '🥛'
+                tag: 'Espresso & Leite',
+                titulo: 'Latte Clássico de Cerâmica',
+                desc: 'Textura aveludada de microespuma vaporizada sobre dose dupla de ristretto doce com notas de chocolate e avelã.',
+                preco: 'R$ 17,00',
+                icone: '🤎'
             },
             refrescante: {
-                tag: 'Extração a Frio',
-                titulo: 'Tônica de Café com Alecrim',
-                desc: 'Cold brew maturado por 18 horas misturado com água tônica artesanal e ramo de alecrim fresco colhido na nossa horta.',
+                tag: 'Cold Brew 18h',
+                titulo: 'Iced Vanilla Cold Brew',
+                desc: 'Extração lenta a frio por 18 horas combinada com fava de baunilha natural e leite vegetal cremoso sobre gelo.',
                 preco: 'R$ 21,00',
                 icone: '🧊'
             }
         };
 
         function recomendarBebida(tipo) {
-            const botoes = ['foco', 'conforto', 'refrescante'];
-            botoes.forEach(b => {
+            ['foco', 'conforto', 'refrescante'].forEach((b) => {
                 const btn = document.getElementById(`btn-${b}`);
-                btn.className = 'px-5 py-2.5 rounded-full text-xs font-medium transition bg-white text-stone-700 hover:bg-sand-200 cursor-pointer';
+                btn.className = b === tipo
+                    ? 'px-5 py-2.5 rounded-full text-xs font-semibold transition bg-espresso text-cream-soft shadow-sm cursor-pointer'
+                    : 'px-5 py-2.5 rounded-full text-xs font-medium transition bg-cream-soft text-ink hover:bg-white border border-cream-border cursor-pointer';
             });
-            document.getElementById(`btn-${tipo}`).className = 'px-5 py-2.5 rounded-full text-xs font-bold transition bg-sage-800 text-sand-50 shadow-sm cursor-pointer';
-
             const box = document.getElementById('resultadoRecomendacao');
-            const iconeEl = document.getElementById('recIcone');
-            const dado = recomendacoes[tipo];
-
+            const d = recomendacoes[tipo];
             box.style.opacity = '0.45';
-            if (iconeEl) iconeEl.style.transform = 'scale(0.85)';
-
             setTimeout(() => {
-                document.getElementById('recTag').innerText = dado.tag;
-                document.getElementById('recTitulo').innerText = dado.titulo;
-                document.getElementById('recDesc').innerText = dado.desc;
-                document.getElementById('recPreco').innerText = dado.preco;
-                if (iconeEl) {
-                    iconeEl.innerText = dado.icone;
-                    iconeEl.style.transform = 'scale(1)';
-                }
+                document.getElementById('recTag').innerText = d.tag;
+                document.getElementById('recTitulo').innerText = d.titulo;
+                document.getElementById('recDesc').innerText = d.desc;
+                document.getElementById('recPreco').innerText = d.preco;
+                document.getElementById('recIcone').innerText = d.icone;
                 box.style.opacity = '1';
-            }, 140);
+            }, 130);
         }
 
-        // 4. Modal Interativo de Reserva Demo
+        // 3. Animações de Scroll (IntersectionObserver leve)
+        (function initCafeReveal() {
+            const items = document.querySelectorAll('.reveal-cafe');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+            items.forEach(el => io.observe(el));
+        })();
+
+        // 4. Modal Reserva de Mesa
         function abrirModalReserva() {
             const modal = document.getElementById('modalReserva');
             const card = document.getElementById('modalReservaCard');
@@ -601,11 +794,7 @@
             const card = document.getElementById('modalReservaCard');
             modal.classList.add('opacity-0');
             card.classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 280);
-        }
-
-        function fecharModalSeClicarFora(e) {
-            if (e.target.id === 'modalReserva') fecharModalReserva();
+            setTimeout(() => modal.classList.add('hidden'), 200);
         }
 
         function enviarReservaDemo(e) {
@@ -616,17 +805,18 @@
             const obs = (document.getElementById('resObs')?.value || '').trim();
             document.getElementById('reservaFormBox').classList.add('hidden');
             document.getElementById('reservaSucessoBox').classList.remove('hidden');
-            document.getElementById('reservaMsgFinal').innerHTML = `Obrigado, <strong>${nome}</strong>! Sua solicitação para <strong>${pessoas}</strong> (${periodo}) está pronta para envio no WhatsApp da cafeteria.`;
+            document.getElementById('reservaMsgFinal').innerHTML = `Obrigado, <strong>${nome}</strong>! Sua solicitação para <strong>${pessoas}</strong> (${periodo}) está pronta para o WhatsApp da cafeteria.`;
             const msgZap = `Olá, Origem Cafés! Gostaria de reservar uma mesa:%0A• *Nome:* ${encodeURIComponent(nome)}%0A• *Período:* ${encodeURIComponent(periodo)}%0A• *Pessoas:* ${encodeURIComponent(pessoas)}${obs ? `%0A• *Preferência:* ${encodeURIComponent(obs)}` : ''}`;
-            const zapBtn = document.getElementById('reservaWhatsappLink');
-            if (zapBtn) zapBtn.href = `https://wa.me/5511999990000?text=${msgZap}`;
+            document.getElementById('reservaWhatsappLink').href = `https://wa.me/5511999990000?text=${msgZap}`;
         }
 
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') fecharModalReserva();
-        });
+        function enviarClubeDemo(e) {
+            e.preventDefault();
+            const input = document.getElementById('clubeEmail');
+            input.value = '';
+            mostrarToastDemo('Inscrição registrada! Você receberá novidades da próxima torra.');
+        }
 
-        // 5. Toast para links ilustrativos
         let toastTimer = null;
         function mostrarToastDemo(mensagem) {
             const toast = document.getElementById('toastDemo');
@@ -640,60 +830,45 @@
             }, 3000);
         }
 
-        // 6. Coreografia Japandi com Lenis + GSAP ScrollTrigger
-        (function initCafeteriaMotion() {
+        // 4. Rolagem suave controlada em qualquer link/botão de âncora (#)
+        (function initSmoothAnchors() {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let lenis = null;
-
-            if (!prefersReduced && typeof Lenis !== 'undefined') {
-                lenis = new Lenis({
-                    duration: 1.05,
-                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    smoothWheel: true
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', (e) => {
+                    const href = anchor.getAttribute('href');
+                    if (!href || href === '#') return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    const headerOffset = 84;
+                    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+                    if (prefersReduced) {
+                        window.scrollTo(0, targetY);
+                        return;
+                    }
+                    const startY = window.scrollY;
+                    const diff = targetY - startY;
+                    const duration = Math.min(850, Math.max(420, Math.abs(diff) * 0.45));
+                    let startTime = null;
+                    function easeInOutCubic(t) {
+                        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                    }
+                    function step(ts) {
+                        if (!startTime) startTime = ts;
+                        const progress = Math.min(1, (ts - startTime) / duration);
+                        window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+                        if (progress < 1) requestAnimationFrame(step);
+                    }
+                    requestAnimationFrame(step);
                 });
-                function raf(time) {
-                    lenis.raf(time);
-                    requestAnimationFrame(raf);
-                }
-                requestAnimationFrame(raf);
-                if (typeof ScrollTrigger !== 'undefined') {
-                    lenis.on('scroll', ScrollTrigger.update);
-                }
-
-                document.querySelectorAll('a[href^="#"]').forEach(link => {
-                    link.addEventListener('click', (e) => {
-                        const href = link.getAttribute('href');
-                        if (!href || href === '#') return;
-                        const target = document.querySelector(href);
-                        if (target) {
-                            e.preventDefault();
-                            lenis.scrollTo(target, { offset: -72 });
-                        }
-                    });
-                });
-            }
-
-            if (!prefersReduced && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
-                document.querySelectorAll('.reveal-japandi').forEach((el) => {
-                    el.classList.add('is-visible');
-                    gsap.from(el, {
-                        y: 26,
-                        opacity: 0,
-                        duration: 0.75,
-                        ease: 'power2.out',
-                        clearProps: 'transform,opacity',
-                        scrollTrigger: {
-                            trigger: el,
-                            start: 'top 92%',
-                            once: true
-                        }
-                    });
-                });
-            } else {
-                document.querySelectorAll('.reveal-japandi').forEach(el => el.classList.add('is-visible'));
-            }
+            });
         })();
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharModalReserva();
+            }
+        });
     </script>
     <script src="https://oppikoferstudioweb.vercel.app/Assets/demo-bar.js" data-modelo="Cafeteria Origem (Editorial)" data-mensagem="Olá, equipe da Oppikofer Studio Web! Estava vendo o modelo Cafeteria Origem e quero um site editorial com reserva ou atendimento no WhatsApp para o meu negócio." defer></script>
 </body>
