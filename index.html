@@ -40,8 +40,13 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <style>
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: auto; }
         body { background-color: #F6F1EB; color: #231A15; }
+        #modalReservaCard { max-height: 90vh; overflow-y: auto; }
+        #toastDemo { width: max-content; max-width: calc(100vw - 2rem); }
+        @media (max-width: 420px) {
+            .reserva-grid-2 { grid-template-columns: 1fr !important; }
+        }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #F6F1EB; }
         ::-webkit-scrollbar-thumb { background: #D8CCC0; border-radius: 9999px; }
@@ -654,12 +659,12 @@
                 <h3 class="font-serif text-3xl text-espresso mb-1">Reservar Mesa</h3>
                 <p class="text-xs text-ink-muted mb-5">Preencha os dados para enviar sua reserva direto para o WhatsApp da casa.</p>
 
-                <form onsubmit="enviarReservaDemo(event)" class="space-y-3.5 text-xs">
+                <form id="formReserva" onsubmit="enviarReservaDemo(event)" class="space-y-3.5 text-xs">
                     <div>
                         <label class="block font-semibold text-espresso mb-1">Seu nome</label>
                         <input id="resNome" type="text" required placeholder="Ex.: Mariana Silva" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-cream-border focus:outline-none focus:border-roast">
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="reserva-grid-2 grid grid-cols-2 gap-3">
                         <div>
                             <label class="block font-semibold text-espresso mb-1">Período</label>
                             <select id="resPeriodo" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-cream-border focus:outline-none focus:border-roast">
@@ -748,6 +753,7 @@
             }
         };
 
+        let recTimer = null;
         function recomendarBebida(tipo) {
             ['foco', 'conforto', 'refrescante'].forEach((b) => {
                 const btn = document.getElementById(`btn-${b}`);
@@ -757,8 +763,9 @@
             });
             const box = document.getElementById('resultadoRecomendacao');
             const d = recomendacoes[tipo];
+            clearTimeout(recTimer);
             box.style.opacity = '0.45';
-            setTimeout(() => {
+            recTimer = setTimeout(() => {
                 document.getElementById('recTag').innerText = d.tag;
                 document.getElementById('recTitulo').innerText = d.titulo;
                 document.getElementById('recDesc').innerText = d.desc;
@@ -787,24 +794,33 @@
         })();
 
         // 4. Modal Reserva de Mesa
+        let modalReservaTimer = null;
+
         function abrirModalReserva() {
             const modal = document.getElementById('modalReserva');
             const card = document.getElementById('modalReservaCard');
+            clearTimeout(modalReservaTimer);
+            const form = document.getElementById('formReserva');
+            if (form) form.reset();
             document.getElementById('reservaFormBox').classList.remove('hidden');
             document.getElementById('reservaSucessoBox').classList.add('hidden');
             modal.classList.remove('hidden');
-            setTimeout(() => {
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
                 modal.classList.remove('opacity-0');
                 card.classList.remove('scale-95');
-            }, 10);
+            });
         }
 
         function fecharModalReserva() {
             const modal = document.getElementById('modalReserva');
             const card = document.getElementById('modalReservaCard');
+            if (!modal || modal.classList.contains('hidden')) return;
+            clearTimeout(modalReservaTimer);
             modal.classList.add('opacity-0');
             card.classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 200);
+            document.body.style.overflow = '';
+            modalReservaTimer = setTimeout(() => modal.classList.add('hidden'), 200);
         }
 
         function enviarReservaDemo(e) {
@@ -815,9 +831,25 @@
             const obs = (document.getElementById('resObs')?.value || '').trim();
             document.getElementById('reservaFormBox').classList.add('hidden');
             document.getElementById('reservaSucessoBox').classList.remove('hidden');
-            document.getElementById('reservaMsgFinal').innerHTML = `Obrigado, <strong>${nome}</strong>! Sua solicitação para <strong>${pessoas}</strong> (${periodo}) está pronta para o WhatsApp da cafeteria.`;
-            const msgZap = `Olá, Origem Cafés! Gostaria de reservar uma mesa:%0A• *Nome:* ${encodeURIComponent(nome)}%0A• *Período:* ${encodeURIComponent(periodo)}%0A• *Pessoas:* ${encodeURIComponent(pessoas)}${obs ? `%0A• *Preferência:* ${encodeURIComponent(obs)}` : ''}`;
-            document.getElementById('reservaWhatsappLink').href = `https://wa.me/5511999990000?text=${msgZap}`;
+
+            const msgFinalEl = document.getElementById('reservaMsgFinal');
+            msgFinalEl.textContent = '';
+            msgFinalEl.append('Obrigado, ');
+            const strongNome = document.createElement('strong');
+            strongNome.textContent = nome;
+            msgFinalEl.append(strongNome, '! Sua solicitação para ');
+            const strongPessoas = document.createElement('strong');
+            strongPessoas.textContent = pessoas;
+            msgFinalEl.append(strongPessoas, ` (${periodo}) está pronta para o WhatsApp da cafeteria.`);
+
+            const msgZap = [
+                'Olá, Origem Cafés! Gostaria de reservar uma mesa:',
+                `• *Nome:* ${nome}`,
+                `• *Período:* ${periodo}`,
+                `• *Pessoas:* ${pessoas}`,
+                obs ? `• *Preferência:* ${obs}` : ''
+            ].filter(Boolean).join('\n');
+            document.getElementById('reservaWhatsappLink').href = `https://wa.me/5511999990000?text=${encodeURIComponent(msgZap)}`;
         }
 
         function enviarClubeDemo(e) {
